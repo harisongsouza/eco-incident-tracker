@@ -57,12 +57,10 @@ public class IncidentCommandController {
     @PostMapping("/corrective-actions/{actionId}/complete")
     public String complete(@PathVariable Long actionId, @RequestParam Long incidentId,
                            @RequestParam String note,
-                           @RequestParam(required = false) String returnTo,
                            @SessionAttribute(SessionUser.KEY) SessionUser user,
                            RedirectAttributes redirect) {
-        String toIncident = run(incidentId, redirect, "Action completed",
+        return run(incidentId, redirect, "Action completed",
                 () -> api.completeAction(user.getAuthorization(), actionId, note.trim()));
-        return "my-actions".equals(returnTo) ? "redirect:/my-actions" : toIncident;
     }
 
     @PostMapping("/incidents/{id}/checks")

@@ -79,7 +79,7 @@ class IncidentPagesTest {
     }
 
     @Test
-    void detailShowsActionsHistoryAndOverdueBadge() throws Exception {
+    void detailShowsActionsAndHistory() throws Exception {
         when(api.incident(anyString(), eq(1L))).thenReturn(incident());
         when(api.actions(anyString(), eq(1L))).thenReturn(List.of(new ActionDto(
                 1L, 1L, "Replace the tap gasket", 2L, "Employee Two",
@@ -92,8 +92,7 @@ class IncidentPagesTest {
         mvc.perform(get("/incidents/1").session(loggedIn()))
                 .andExpect(status().isOk())
                 .andExpect(content().string(containsString("Replace the tap gasket")))
-                .andExpect(content().string(containsString("Analysis started")))
-                .andExpect(content().string(containsString("Overdue")));
+                .andExpect(content().string(containsString("Analysis started")));
     }
 
     @Test

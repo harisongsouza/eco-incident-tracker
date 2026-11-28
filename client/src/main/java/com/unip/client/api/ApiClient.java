@@ -57,26 +57,6 @@ public class ApiClient {
         return get(auth, b -> b.path("/sectors").build(), new ParameterizedTypeReference<List<SectorDto>>() {});
     }
 
-    public SummaryDto summary(String auth) {
-        return get(auth, b -> b.path("/reports/summary").build(),
-                new ParameterizedTypeReference<SummaryDto>() {});
-    }
-
-    public List<OverdueDto> overdue(String auth) {
-        return get(auth, b -> b.path("/reports/overdue").build(),
-                new ParameterizedTypeReference<List<OverdueDto>>() {});
-    }
-
-    public List<MyActionDto> myActions(String auth) {
-        return get(auth, b -> b.path("/corrective-actions/mine").build(),
-                new ParameterizedTypeReference<List<MyActionDto>>() {});
-    }
-
-    public byte[] reportPdf(String auth) {
-        return get(auth, b -> b.path("/reports/pdf").build(),
-                new ParameterizedTypeReference<byte[]>() {});
-    }
-
     /** Blank or null filters are simply not sent. */
     public List<IncidentDto> searchIncidents(String auth, String status, String type,
                                              Long sectorId, LocalDate from, LocalDate to) {

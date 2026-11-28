@@ -82,13 +82,4 @@ class IncidentCommandTest {
                 .andExpect(redirectedUrl("/login"));
     }
 
-    @Test
-    void completingFromMyActionsReturnsToMyActions() throws Exception {
-        mvc.perform(post("/corrective-actions/7/complete").session(officer())
-                        .param("incidentId", "1").param("note", "Done").param("returnTo", "my-actions"))
-                .andExpect(redirectedUrl("/my-actions"))
-                .andExpect(flash().attribute("success", "Action completed"));
-
-        verify(api).completeAction("Basic x", 7L, "Done");
-    }
 }

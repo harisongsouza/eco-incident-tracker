@@ -61,13 +61,12 @@
                 <th>Deadline</th><th>Status</th><th>Completion note</th><th></th></tr>
             </thead>
             <tbody>
-            <tr th:each="a : ${actions}" th:classappend="${a.overdue()} ? 'table-danger'">
+            <tr th:each="a : ${actions}">
                 <td th:text="${a.cycle()}">1</td>
                 <td th:text="${a.description()}">Description</td>
                 <td th:text="${a.responsible()}">Name</td>
                 <td>
                     <span th:text="${#temporals.format(a.deadline(), 'dd/MM/yyyy')}">date</span>
-                    <span class="badge bg-danger" th:if="${a.overdue()}">Overdue</span>
                 </td>
                 <td th:text="${a.status()}">PENDING</td>
                 <td th:text="${a.completionNote()}">Note</td>
