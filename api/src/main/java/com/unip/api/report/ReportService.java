@@ -1,28 +1,21 @@
 package com.unip.api.report;
 
-import com.unip.api.action.ActionStatus;
-import com.unip.api.action.CorrectiveActionRepository;
 import com.unip.api.incident.IncidentRepository;
 import com.unip.api.incident.IncidentStatus;
 import com.unip.api.incident.IncidentType;
-import com.unip.api.report.dto.OverdueActionResponse;
 import com.unip.api.report.dto.SummaryResponse;
 import org.springframework.stereotype.Service;
 
-import java.time.LocalDate;
 import java.util.LinkedHashMap;
-import java.util.List;
 import java.util.Map;
 
 @Service
 public class ReportService {
 
     private final IncidentRepository incidents;
-    private final CorrectiveActionRepository actions;
 
-    public ReportService(IncidentRepository incidents, CorrectiveActionRepository actions) {
+    public ReportService(IncidentRepository incidents) {
         this.incidents = incidents;
-        this.actions = actions;
     }
 
     public SummaryResponse summary() {
@@ -37,13 +30,6 @@ public class ReportService {
 
         long total = byStatus.values().stream().mapToLong(Long::longValue).sum();
         return new SummaryResponse(total, byStatus, byType, bySector);
-    }
-
-    public List<OverdueActionResponse> overdue() {
-        LocalDate today = LocalDate.now();
-        return actions.findOverdue(today, ActionStatus.PENDING,
-                        List.of(IncidentStatus.UNDER_ANALYSIS, IncidentStatus.IN_PROGRESS))
-                .stream().map(a -> OverdueActionResponse.from(a, today)).toList();
     }
 
     private Map<String, Long> zeroed(Enum<?>[] values) {
