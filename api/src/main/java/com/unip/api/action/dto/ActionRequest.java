@@ -5,6 +5,6 @@ import java.time.LocalDate;
 
 public record ActionRequest(
         @NotBlank @Size(max = 500) String description,
-        @NotNull Long responsibleId,
+        @NotBlank @Size(max = 120) String responsible,
         @NotNull @Future LocalDate deadline
 ) {}

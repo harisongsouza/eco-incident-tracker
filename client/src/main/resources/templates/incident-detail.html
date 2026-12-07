@@ -71,7 +71,7 @@
                 <td th:text="${a.status()}">PENDING</td>
                 <td th:text="${a.completionNote()}">Note</td>
                 <td>
-                    <form th:if="${a.status() == 'PENDING' and incident.status() == 'IN_PROGRESS' and (currentUser.officer or currentUser.id == a.responsibleId())}"
+                    <form th:if="${a.status() == 'PENDING' and incident.status() == 'IN_PROGRESS' and currentUser.officer}"
                           th:action="@{/corrective-actions/{id}/complete(id=${a.id()})}" method="post"
                           class="d-flex gap-1">
                         <input type="hidden" name="incidentId" th:value="${incident.id()}">

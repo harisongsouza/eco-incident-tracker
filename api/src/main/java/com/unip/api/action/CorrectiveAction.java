@@ -2,7 +2,6 @@ package com.unip.api.action;
 
 import com.unip.api.incident.Incident;
 import com.unip.api.shared.exception.BusinessRuleException;
-import com.unip.api.user.User;
 import jakarta.persistence.*;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
@@ -20,8 +19,8 @@ public class CorrectiveAction {
     @Column(nullable = false, length = 500)
     private String description;
 
-    @ManyToOne(optional = false)
-    private User responsible;
+    @Column(nullable = false)
+    private String responsible;
 
     @Column(nullable = false)
     private LocalDate deadline;
@@ -44,7 +43,7 @@ public class CorrectiveAction {
     protected CorrectiveAction() {}
 
     public CorrectiveAction(Incident incident, String description,
-                            User responsible, LocalDate deadline) {
+                            String responsible, LocalDate deadline) {
         this.incident = incident;
         this.description = description;
         this.responsible = responsible;
@@ -54,17 +53,6 @@ public class CorrectiveAction {
         this.createdAt = LocalDateTime.now();
     }
 
-    public Long getId() { return id; }
-    public Incident getIncident() { return incident; }
-    public String getDescription() { return description; }
-    public User getResponsible() { return responsible; }
-    public LocalDate getDeadline() { return deadline; }
-    public ActionStatus getStatus() { return status; }
-    public int getCycle() { return cycle; }
-    public LocalDateTime getCreatedAt() { return createdAt; }
-    public String getCompletionNote() { return completionNote; }
-    public LocalDateTime getCompletedAt() { return completedAt; }
-
     public void complete(String note) {
         if (status == ActionStatus.COMPLETED) {
             throw new BusinessRuleException("Action is already completed");
@@ -73,4 +61,15 @@ public class CorrectiveAction {
         this.completionNote = note;
         this.completedAt = LocalDateTime.now();
     }
+
+    public Long getId() { return id; }
+    public Incident getIncident() { return incident; }
+    public String getDescription() { return description; }
+    public String getResponsible() { return responsible; }
+    public LocalDate getDeadline() { return deadline; }
+    public ActionStatus getStatus() { return status; }
+    public int getCycle() { return cycle; }
+    public LocalDateTime getCreatedAt() { return createdAt; }
+    public String getCompletionNote() { return completionNote; }
+    public LocalDateTime getCompletedAt() { return completedAt; }
 }

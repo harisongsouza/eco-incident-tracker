@@ -37,13 +37,13 @@ public class IncidentCommandController {
 
     @PostMapping("/incidents/{id}/actions")
     public String addAction(@PathVariable Long id, @RequestParam String description,
-                            @RequestParam Long responsibleId,
+                            @RequestParam String responsible,
                             @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate deadline,
                             @SessionAttribute(SessionUser.KEY) SessionUser user,
                             RedirectAttributes redirect) {
         return run(id, redirect, "Corrective action added",
                 () -> api.addAction(user.getAuthorization(), id,
-                        new ApiRequests.Action(description.trim(), responsibleId, deadline)));
+                        new ApiRequests.Action(description.trim(), responsible.trim(), deadline)));
     }
 
     @PostMapping("/incidents/{id}/start-execution")

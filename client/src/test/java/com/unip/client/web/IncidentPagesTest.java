@@ -44,9 +44,7 @@ class IncidentPagesTest {
 
     @Test
     void listShowsIncidentsFromTheApi() throws Exception {
-        when(api.sectors(anyString())).thenReturn(List.of(new SectorDto(1L, "Maintenance")));
-        when(api.searchIncidents(anyString(), any(), any(), any(), any(), any()))
-                .thenReturn(List.of(incident()));
+        when(api.searchIncidents(anyString(), any())).thenReturn(List.of(incident()));
 
         mvc.perform(get("/incidents").session(loggedIn()))
                 .andExpect(status().isOk())
@@ -54,36 +52,19 @@ class IncidentPagesTest {
     }
 
     @Test
-    void listForwardsTheFiltersToTheApi() throws Exception {
-        when(api.sectors(anyString())).thenReturn(List.of());
-        when(api.searchIncidents(anyString(), any(), any(), any(), any(), any()))
-                .thenReturn(List.of());
+    void listForwardsTheStatusFilterToTheApi() throws Exception {
+        when(api.searchIncidents(anyString(), any())).thenReturn(List.of());
 
-        mvc.perform(get("/incidents").param("status", "OPEN").param("sectorId", "1")
-                        .session(loggedIn()))
+        mvc.perform(get("/incidents").param("status", "OPEN").session(loggedIn()))
                 .andExpect(status().isOk());
 
-        verify(api).searchIncidents(eq("Basic x"), eq("OPEN"), isNull(), eq(1L), isNull(), isNull());
-    }
-
-    @Test
-    void invalidPeriodIsShownInline() throws Exception {
-        when(api.sectors(anyString())).thenReturn(List.of());
-        when(api.searchIncidents(anyString(), any(), any(), any(), any(), any()))
-                .thenThrow(new ApiException(400, "Invalid period"));
-
-        mvc.perform(get("/incidents").session(loggedIn()))
-                .andExpect(status().isOk())
-                .andExpect(view().name("incidents"))
-                .andExpect(content().string(containsString("Invalid period")));
+        verify(api).searchIncidents("Basic x", "OPEN");
     }
 
     @Test
     void detailShowsActionsAndHistory() throws Exception {
         when(api.incident(anyString(), eq(1L))).thenReturn(incident());
-        when(api.actions(anyString(), eq(1L))).thenReturn(List.of(new ActionDto(
-                1L, 1L, "Replace the tap gasket", 2L, "Employee Two",
-                LocalDate.now().minusDays(2), "PENDING", 1, null, null)));
+        when(api.actions(anyString(), eq(1L))).thenReturn(List.of(new ActionDto(7L, 1L, "Replace the gasket", "John", LocalDate.now().plusDays(3), "PENDING", 1, null, null)));
         when(api.checks(anyString(), eq(1L))).thenReturn(List.of());
         when(api.history(anyString(), eq(1L))).thenReturn(List.of(new HistoryDto(
                 "OPEN", "UNDER_ANALYSIS", LocalDateTime.of(2026, 10, 28, 11, 0),
@@ -91,7 +72,7 @@ class IncidentPagesTest {
 
         mvc.perform(get("/incidents/1").session(loggedIn()))
                 .andExpect(status().isOk())
-                .andExpect(content().string(containsString("Replace the tap gasket")))
+                .andExpect(content().string(containsString("Replace the gasket")))
                 .andExpect(content().string(containsString("Analysis started")));
     }
 

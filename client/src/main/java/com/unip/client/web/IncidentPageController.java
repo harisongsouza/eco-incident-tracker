@@ -35,32 +35,11 @@ public class IncidentPageController {
 
     @GetMapping
     public String list(@RequestParam(required = false) String status,
-                       @RequestParam(required = false) String type,
-                       @RequestParam(required = false) Long sectorId,
-                       @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate from,
-                       @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate to,
                        @SessionAttribute(SessionUser.KEY) SessionUser user,
                        Model model) {
-        String auth = user.getAuthorization();
-
-        List<IncidentDto> incidents;
-        try {
-            incidents = api.searchIncidents(auth, status, type, sectorId, from, to);
-        } catch (ApiException e) {
-            if (e.getStatus() != 400) throw e; // 400 = invalid filter (e.g. period): show inline
-            model.addAttribute("error", e.getMessage());
-            incidents = List.of();
-        }
-
-        model.addAttribute("incidents", incidents);
-        model.addAttribute("sectors", api.sectors(auth));
+        model.addAttribute("incidents", api.searchIncidents(user.getAuthorization(), status));
         model.addAttribute("statuses", STATUSES);
-        model.addAttribute("types", TYPES);
         model.addAttribute("status", status);
-        model.addAttribute("type", type);
-        model.addAttribute("sectorId", sectorId);
-        model.addAttribute("from", from);
-        model.addAttribute("to", to);
         return "incidents";
     }
 
@@ -107,10 +86,6 @@ public class IncidentPageController {
         model.addAttribute("hasActionsInCycle",
                 actions.stream().anyMatch(a -> a.cycle() == incident.cycle()));
 
-        // only the officer assigns actions, and /users is restricted to officer and manager
-        if (user.isOfficer() && "UNDER_ANALYSIS".equals(incident.status())) {
-            model.addAttribute("users", api.users(auth));
-        }
         return "incident-detail";
     }
 

@@ -8,7 +8,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 @RequestMapping("/reports")
-@PreAuthorize("hasAnyRole('ENVIRONMENTAL_OFFICER','MANAGER')")
+@PreAuthorize("hasRole('ENVIRONMENTAL_OFFICER')")
 public class ReportController {
 
     private final ReportService service;

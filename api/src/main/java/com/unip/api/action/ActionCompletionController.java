@@ -4,6 +4,7 @@ import com.unip.api.action.dto.ActionResponse;
 import com.unip.api.action.dto.CompleteActionRequest;
 import com.unip.api.incident.IncidentWorkflowService;
 import jakarta.validation.Valid;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
@@ -16,6 +17,7 @@ public class ActionCompletionController {
         this.workflow = workflow;
     }
 
+    @PreAuthorize("hasRole('ENVIRONMENTAL_OFFICER')")
     @PostMapping("/{id}/complete")
     public ActionResponse complete(@PathVariable Long id,
                                    @Valid @RequestBody CompleteActionRequest req) {

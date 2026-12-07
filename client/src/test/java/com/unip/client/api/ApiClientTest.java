@@ -84,25 +84,23 @@ class ApiClientTest {
     }
 
     @Test
-    void searchSendsOnlyTheFilledFilters() {
-        server.expect(requestTo("http://localhost:8080/incidents?status=OPEN&sectorId=1&from=2026-10-01"))
+    void searchSendsTheStatusOnlyWhenFilled() {
+        server.expect(requestTo("http://localhost:8080/incidents?status=OPEN"))
                 .andExpect(header(HttpHeaders.AUTHORIZATION, "Basic abc"))
                 .andRespond(withSuccess("[" + INCIDENT_JSON + "]", MediaType.APPLICATION_JSON));
 
-        List<IncidentDto> result = api.searchIncidents(
-                "Basic abc", "OPEN", "", 1L, LocalDate.of(2026, 10, 1), null);
+        List<IncidentDto> result = api.searchIncidents("Basic abc", "OPEN");
 
         assertEquals(1, result.size());
         assertEquals("Dripping tap", result.get(0).title());
-        assertEquals(LocalDate.of(2026, 10, 28), result.get(0).occurredOn());
     }
 
     @Test
-    void searchWithoutFiltersHasNoQueryString() {
+    void searchWithoutStatusHasNoQueryString() {
         server.expect(requestTo("http://localhost:8080/incidents"))
                 .andRespond(withSuccess("[]", MediaType.APPLICATION_JSON));
 
-        assertEquals(0, api.searchIncidents("Basic abc", null, null, null, null, null).size());
+        assertEquals(0, api.searchIncidents("Basic abc", "").size());
     }
 
     @Test

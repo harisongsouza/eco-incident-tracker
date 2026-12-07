@@ -9,6 +9,7 @@ import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
+import org.springframework.test.web.servlet.request.MockHttpServletRequestBuilder;
 
 import java.time.LocalDate;
 
@@ -96,13 +97,12 @@ class IncidentFlowTest {
                 .content("{\"rootCause\":\"" + text + "\"}");
     }
 
-    private org.springframework.test.web.servlet.request.MockHttpServletRequestBuilder
-    action(long id, LocalDate deadline) {
+    private MockHttpServletRequestBuilder action(long id, LocalDate deadline) {
         return post("/incidents/{id}/actions", id)
                 .contentType(MediaType.APPLICATION_JSON)
                 .content("""
-                {"description":"Replace the tap gasket","responsibleId":2,
-                 "deadline":"%s"}""".formatted(deadline));
+            {"description":"Replace the tap gasket","responsible":"John",
+             "deadline":"%s"}""".formatted(deadline));
     }
 
     private long registerAndAnalyze() throws Exception {

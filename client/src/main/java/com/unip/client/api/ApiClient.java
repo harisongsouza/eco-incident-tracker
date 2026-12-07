@@ -49,23 +49,14 @@ public class ApiClient {
         return get(auth, b -> b.path("/users/me").build(), new ParameterizedTypeReference<UserDto>() {});
     }
 
-    public List<UserDto> users(String auth) {
-        return get(auth, b -> b.path("/users").build(), new ParameterizedTypeReference<List<UserDto>>() {});
-    }
-
     public List<SectorDto> sectors(String auth) {
         return get(auth, b -> b.path("/sectors").build(), new ParameterizedTypeReference<List<SectorDto>>() {});
     }
 
     /** Blank or null filters are simply not sent. */
-    public List<IncidentDto> searchIncidents(String auth, String status, String type,
-                                             Long sectorId, LocalDate from, LocalDate to) {
-        return get(auth, b -> b.path("/incidents")
+    public List<IncidentDto> searchIncidents(String authorization, String status) {
+        return get(authorization, b -> b.path("/incidents")
                         .queryParamIfPresent("status", present(status))
-                        .queryParamIfPresent("type", present(type))
-                        .queryParamIfPresent("sectorId", Optional.ofNullable(sectorId))
-                        .queryParamIfPresent("from", Optional.ofNullable(from))
-                        .queryParamIfPresent("to", Optional.ofNullable(to))
                         .build(),
                 new ParameterizedTypeReference<List<IncidentDto>>() {});
     }

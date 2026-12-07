@@ -45,9 +45,8 @@ class IncidentButtonsTest {
         when(api.actions(anyString(), org.mockito.ArgumentMatchers.eq(1L))).thenReturn(actions);
     }
 
-    private ActionDto pendingActionFor(long responsibleId) {
-        return new ActionDto(7L, 1L, "Replace the gasket", responsibleId, "Responsible",
-                LocalDate.now().plusDays(3), "PENDING", 1, null, null);
+    private ActionDto pendingAction() {
+        return new ActionDto(7L, 1L, "Replace the gasket", "John", LocalDate.now().plusDays(3), "PENDING", 1, null, null);
     }
 
     @Test
@@ -81,12 +80,11 @@ class IncidentButtonsTest {
     }
 
     @Test
-    void onlyTheResponsibleEmployeeSeesTheCompleteButton() throws Exception {
-        incidentInStatus("IN_PROGRESS", "Worn gasket", List.of(pendingActionFor(2)));
+    void onlyTheOfficerSeesTheCompleteButton() throws Exception {
+        incidentInStatus("IN_PROGRESS", "Worn gasket", List.of(pendingAction()));
 
-        mvc.perform(get("/incidents/1").session(session(2, "EMPLOYEE")))
+        mvc.perform(get("/incidents/1").session(session(3, "ENVIRONMENTAL_OFFICER")))
                 .andExpect(content().string(containsString("/corrective-actions/7/complete")));
-
         mvc.perform(get("/incidents/1").session(session(1, "EMPLOYEE")))
                 .andExpect(content().string(not(containsString("/corrective-actions/7/complete"))));
     }

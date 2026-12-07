@@ -9,10 +9,7 @@ import com.unip.api.history.StatusHistory;
 import com.unip.api.history.StatusHistoryRepository;
 import com.unip.api.security.CurrentUser;
 import com.unip.api.shared.exception.BusinessRuleException;
-import com.unip.api.shared.exception.ForbiddenException;
 import com.unip.api.shared.exception.ResourceNotFoundException;
-import com.unip.api.user.Role;
-import com.unip.api.user.User;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -64,13 +61,6 @@ public class IncidentWorkflowService {
         CorrectiveAction action = actions.findById(actionId)
                 .orElseThrow(() -> new ResourceNotFoundException("Corrective action not found"));
         Incident incident = action.getIncident();
-
-        User user = currentUser.get();
-        boolean isResponsible = action.getResponsible().getId().equals(user.getId());
-        if (!isResponsible && user.getRole() != Role.ENVIRONMENTAL_OFFICER) {
-            throw new ForbiddenException(
-                    "Only the responsible user or an environmental officer can complete this action");
-        }
 
         incident.requireStatus(IncidentStatus.IN_PROGRESS, "complete an action");
         action.complete(note);

@@ -12,7 +12,7 @@ public final class ApiRequests {
 
     public record RootCause(String rootCause) {}
 
-    public record Action(String description, Long responsibleId, LocalDate deadline) {}
+    public record Action(String description, String responsible, LocalDate deadline) {}
 
     public record CompleteAction(String note) {}
 

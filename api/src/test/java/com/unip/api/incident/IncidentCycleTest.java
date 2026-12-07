@@ -189,8 +189,8 @@ class IncidentCycleTest {
         return post("/incidents/{id}/actions", incidentId)
                 .contentType(MediaType.APPLICATION_JSON)
                 .content("""
-                {"description":"Replace the tap gasket","responsibleId":2,
-                 "deadline":"%s"}""".formatted(LocalDate.now().plusDays(3)));
+            {"description":"Replace the tap gasket","responsible":"John",
+             "deadline":"%s"}""".formatted(LocalDate.now().plusDays(3)));
     }
 
     private MockHttpServletRequestBuilder complete(long actionId) {

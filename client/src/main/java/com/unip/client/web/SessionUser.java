@@ -28,5 +28,4 @@ public class SessionUser implements Serializable {
 
     public boolean isEmployee() { return "EMPLOYEE".equals(role); }
     public boolean isOfficer() { return "ENVIRONMENTAL_OFFICER".equals(role); }
-    public boolean isManager() { return "MANAGER".equals(role); }
 }
